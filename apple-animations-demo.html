@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple-Style Animation Demo</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* ============================================
+           MICRO-INTERACTIONS: CSS Transitions
+           ============================================ */
+        
+        /* This creates a smooth hover effect on the button */
+        .micro-button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            /* cubic-bezier creates a smooth, Apple-like easing curve */
+        }
+        
+        .micro-button:hover {
+            transform: translateY(-2px);
+            /* Moves button up slightly on hover */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            /* Adds a shadow for depth */
+        }
+        
+        /* Card hover effect */
+        .micro-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .micro-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            /* Lifts card and slightly scales it */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* ============================================
+           SCROLL-TRIGGERED ANIMATIONS: Initial State
+           ============================================ */
+        
+        /* Elements start invisible and will fade/slide in */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            /* Starts 30px below its final position */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        /* When element enters viewport, this class is added */
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+            /* Moves to final position */
+        }
+        
+        /* ============================================
+           GSAP SCROLL-TRIGGER: Hero Section
+           ============================================ */
+        
+        /* The hero section container */
+        .hero-container {
+            position: relative;
+            height: 100vh;
+            /* Full viewport height */
+            overflow: hidden;
+        }
+        
+        /* The sticky element that animates during scroll */
+        .hero-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Hero content that will be animated */
+        .hero-content {
+            text-align: center;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- ============================================
+         HERO SECTION: GSAP ScrollTrigger Animation
+         ============================================ -->
+    
+    <div class="hero-container bg-gradient-to-br from-gray-900 to-black">
+        <!-- This div will be "sticky" and stay in place while we scroll -->
+        <div class="hero-sticky">
+            <div class="hero-content">
+                <h1 id="hero-title" class="text-8xl font-light mb-4">Product</h1>
+                <p id="hero-subtitle" class="text-2xl text-gray-300 mb-8">The future is here</p>
+                <!-- Micro-interaction button -->
+                <button class="micro-button bg-white text-gray-900 px-8 py-4 rounded-full font-medium text-lg">
+                    Learn More
+                </button>
+            </div>
+        </div>
+        
+        <!-- This spacer creates the scroll distance needed for the animation -->
+        <div class="hero-spacer" style="height: 200vh;"></div>
+    </div>
+    
+    <!-- ============================================
+         FEATURES SECTION: IntersectionObserver API
+         ============================================ -->
+    
+    <section class="py-32 px-4 max-w-6xl mx-auto">
+        <h2 class="text-5xl font-light text-center mb-20 text-gray-900">Features</h2>
+        
+        <div class="space-y-32">
+            <!-- Feature 1: Fades in from bottom -->
+            <div class="scroll-fade feature-card">
+                <div class="bg-white rounded-2xl shadow-lg p-12">
+                    <div class="text-6xl mb-6">🚀</div>
+                    <h3 class="text-3xl font-semibold mb-4 text-gray-900">Lightning Fast</h3>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Experience unparalleled performance with cutting-edge technology that 
+                        delivers speed and efficiency in everything you do.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Feature 2: Fades in from bottom -->
+            <div class="scroll-fade feature-card">
+                <div class="bg-white rounded-2xl shadow-lg p-12">
+                    <div class="text-6xl mb-6">💎</div>
+                    <h3 class="text-3xl font-semibold mb-4 text-gray-900">Premium Design</h3>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Crafted with meticulous attention to detail, featuring premium 
+                        materials and a timeless aesthetic that never goes out of style.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Feature 3: Fades in from bottom -->
+            <div class="scroll-fade feature-card">
+                <div class="bg-white rounded-2xl shadow-lg p-12">
+                    <div class="text-6xl mb-6">✨</div>
+                    <h3 class="text-3xl font-semibold mb-4 text-gray-900">Innovation</h3>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Pushing the boundaries of what's possible with groundbreaking 
+                        features that redefine the standard for excellence.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Feature 4: Micro-interaction card -->
+            <div class="scroll-fade feature-card">
+                <div class="micro-card bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl shadow-lg p-12 text-white">
+                    <div class="text-6xl mb-6">🎯</div>
+                    <h3 class="text-3xl font-semibold mb-4">Precision</h3>
+                    <p class="text-xl leading-relaxed opacity-90">
+                        Hover over this card to see a smooth micro-interaction. Every detail 
+                        is carefully crafted to provide an exceptional user experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================
+         FOOTER SECTION
+         ============================================ -->
+    
+    <footer class="bg-gray-900 text-white py-16 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-xl text-gray-400">Animation Demo by Apple-Style Techniques</p>
+        </div>
+    </footer>
+    
+    <!-- ============================================
+         JAVASCRIPT: Animation Implementation
+         ============================================ -->
+    
+    <script>
+        /* ============================================
+           GSAP ScrollTrigger: Hero Animation
+           ============================================ */
+        
+        // Register the ScrollTrigger plugin with GSAP
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Create a timeline for the hero animation
+        // A timeline is a sequence of animations that can be controlled together
+        let heroTimeline = gsap.timeline({
+            // ScrollTrigger links the animation to scroll position
+            scrollTrigger: {
+                trigger: ".hero-container",        // Element that triggers the animation
+                start: "top top",                  // Start when top of trigger hits top of viewport
+                end: "+=200%",                     // End after scrolling 200% of viewport height
+                scrub: 1,                          // Smooth scrubbing (1 = 1 second delay)
+                pin: true,                         // Pin the trigger element while scrolling
+                anticipatePin: 1,                 // Smooth pinning
+            }
+        });
+        
+        // Animate the hero title
+        // The title will scale down and fade as you scroll
+        heroTimeline.to("#hero-title", {
+            scale: 0.5,                            // Shrink to 50% size
+            opacity: 0.3,                          // Fade to 30% opacity
+            y: -100,                               // Move up 100px
+            duration: 1,                           // Animation duration
+            ease: "power2.out"                     // Smooth easing curve
+        });
+        
+        // Animate the subtitle
+        // Subtitle fades out faster than the title
+        heroTimeline.to("#hero-subtitle", {
+            opacity: 0,                            // Fade completely out
+            y: -50,                                // Move up 50px
+            duration: 0.5,                         // Faster animation
+            ease: "power2.out"
+        }, "-=0.5");                               // Start 0.5s before previous animation ends
+        
+        /* ============================================
+           IntersectionObserver: Scroll Fade Animations
+           ============================================ */
+        
+        // Create an IntersectionObserver
+        // This watches elements and fires callbacks when they enter/leave the viewport
+        const observer = new IntersectionObserver((entries) => {
+            // entries = array of elements being observed
+            
+            entries.forEach(entry => {
+                // entry.target = the actual DOM element being observed
+                // entry.isIntersecting = true when element enters viewport
+                
+                if (entry.isIntersecting) {
+                    // Add 'visible' class when element enters viewport
+                    // CSS transition handles the animation
+                    entry.target.classList.add('visible');
+                    
+                    // Optional: Stop observing this element after it's been animated
+                    // Uncomment the next line to animate only once
+                    // observer.unobserve(entry.target);
+                } else {
+                    // Optional: Remove class when element leaves viewport (for scroll-up effects)
+                    // Uncomment to make elements fade out when scrolling back up
+                    // entry.target.classList.remove('visible');
+                }
+            });
+        }, {
+            // Observer options:
+            root: null,                             // Use viewport as root (null = viewport)
+            rootMargin: '0px',                      // No margin around viewport
+            threshold: 0.1                          // Trigger when 10% of element is visible
+            // threshold: 0 = trigger as soon as any part enters
+            // threshold: 1 = trigger only when 100% visible
+        });
+        
+        // Find all elements with the 'scroll-fade' class
+        const fadeElements = document.querySelectorAll('.scroll-fade');
+        
+        // Start observing each element
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+        
+        /* ============================================
+           Micro-Interactions: Additional JavaScript
+           ============================================ */
+        
+        // Add click animation to button
+        const button = document.querySelector('.micro-button');
+        
+        button.addEventListener('click', function() {
+            // Create a temporary animation on click
+            gsap.to(button, {
+                scale: 0.95,                        // Slightly shrink
+                duration: 0.1,                      // Very fast
+                yoyo: true,                        // Return to original size
+                repeat: 1                          // Repeat once (goes back)
+            });
+        });
+        
+        /* ============================================
+           Debug Helper (Optional)
+           ============================================ */
+        
+        // Uncomment to see scroll progress in console
+        /*
+        ScrollTrigger.create({
+            trigger: ".hero-container",
+            start: "top top",
+            end: "+=200%",
+            onUpdate: (self) => {
+                console.log("Scroll progress:", self.progress);
+            }
+        });
+        */
+        
+    </script>
+</body>
+</html>
+
