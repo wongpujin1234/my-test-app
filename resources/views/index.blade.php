@@ -1,11 +1,15 @@
 <x-layout>
-    <div class="mb-16 fade-in">
-        <h2 class="text-6xl font-bold mb-4">
-            <span class="text-gradient">YOUR TASKS</span>
-        </h2>
-        <p class="text-white/60 mono text-lg">// Click to view details</p>
+    <div class="flex justify-between items-center mb-16 fade-in">
+        <div>
+            <h2 class="text-6xl font-bold mb-4">
+                <span class="text-gradient">YOUR TASKS</span>
+            </h2>
+            <p class="text-white/60 mono text-lg">// Click to view details</p>
+        </div>
+        <a href="/todos/create" class="group relative inline-flex items-center border-2 border-[var(--primary)] text-[var(--primary)] px-8 py-4 rounded font-semibold hover:bg-[var(--primary)] hover:text-[var(--darker)] transition-all overflow-hidden mono">
+            NEW TASK
+        </a>
     </div>
-    
     @if ($todos->isEmpty())
         <div class="cyber-card rounded-2xl p-16 text-center fade-in">
             <div class="text-8xl mb-6">📝</div>

@@ -8,22 +8,26 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// NEW: Show the form to create a todo
+// --- TODO ROUTES ---
+
+// 1. Show the "create new task" form
 Route::get('/todos/create', [TodoController::class, 'create']);
 
-// NEW: Store the new todo in the database
+// 2. Store the new task (from the create form)
 Route::post('/todos', [TodoController::class, 'store']);
 
-// Todo list page (move this below 'create' to avoid conflicts)
+// 3. Show the main list of all tasks
+// (This MUST be below /todos/create or it will conflict)
 Route::get('/todos', [TodoController::class, 'index']);
 
-// Todo detail page
+// 4. Show the detail page for a single task
 Route::get('/todos/{id}', [TodoController::class, 'show']);
 
-// NEW: Show the form to EDIT a todo
+// 5. Show the "edit task" form
 Route::get('/todos/{id}/edit', [TodoController::class, 'edit']);
 
-// NEW: Update the todo in the database
+// 6. Update the task (from the edit form)
 Route::put('/todos/{id}', [TodoController::class, 'update']);
 
+// 7. Delete the task
 Route::delete('/todos/{id}', [TodoController::class, 'destroy']);

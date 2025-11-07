@@ -13,7 +13,7 @@
     <div class="cyber-card rounded-2xl p-12 fade-in">
         <h1 class="text-4xl font-bold mb-8 text-gradient mono">EDIT TASK</h1>
         
-        <form method="POST" action="/todos/{{ $todo->id }}">
+        <form method="POST" action="/todos/{{ $todo->id }}" onsubmit="return confirm('Are you sure you want to update this task?');">
             @csrf @method('PUT') <div class="mb-6">
                 <label for="title" class="block mb-2 text-lg font-medium mono text-[var(--primary)]">Title</label>
                 <input type="text" name="title" id="title" class="w-full bg-[rgba(0,245,255,0.05)] border-2 border-[var(--primary)]/30 text-white/90 text-lg rounded-lg focus:ring-[var(--primary)] focus:border-[var(--primary)] p-4 mono" value="{{ $todo->title }}" required>
