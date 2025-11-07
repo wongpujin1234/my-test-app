@@ -1,4 +1,16 @@
 <x-layout>
+    <div class="flex justify-between items-center mb-16 fade-in">
+        <div>
+            <h2 class="text-6xl font-bold mb-4">
+                <span class="text-gradient">YOUR TASKS</span>
+            </h2>
+            <p class="text-white/60 mono text-lg">// Click to view details</p>
+        </div>
+        <a href="/todos/create" class="group relative inline-flex items-center border-2 border-[var(--primary)] text-[var(--primary)] px-8 py-4 rounded font-semibold hover:bg-[var(--primary)] hover:text-[var(--darker)] transition-all overflow-hidden mono">
+            NEW TASK
+        </a>
+    </div>
+
     <div class="mb-10 fade-in">
         <a href="/todos" class="inline-flex items-center text-white/70 hover:text-[var(--primary)] font-medium transition-all duration-300 group">
             <svg class="w-6 h-6 mr-3 transform group-hover:-translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -45,6 +57,23 @@
         </div>
     </div>
     
+    <div class="flex flex-wrap gap-4">
+            <a href="/todos/{{ $todo->id }}/edit" class="group relative inline-flex items-center border-2 border-[var(--primary)] text-[var(--primary)] px-8 py-4 rounded font-semibold hover:bg-[var(--primary)] hover:text-[var(--darker)] transition-all overflow-hidden">
+                <span class="relative z-10 flex items-center gap-2 mono">
+                    EDIT
+                </span>
+            </a>
+            
+            <form method="POST" action="/todos/{{ $todo->id }}">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="inline-flex items-center border-2 border-[var(--secondary)] text-[var(--secondary)] px-8 py-4 rounded font-semibold hover:bg-[var(--secondary)] hover:text-[var(--darker)] transition-all mono">
+                    DELETE
+                </button>
+            </form>
+        </div>
+    </div>
+
     <script>
         if (typeof window.scrollObserver !== 'undefined') {
             const fadeElements = document.querySelectorAll('.fade-in:not(.observed)');

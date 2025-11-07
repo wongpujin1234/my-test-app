@@ -24,7 +24,7 @@ class TodoController extends Controller
      */
     public function create()
     {
-        //
+        return view('create');
     }
 
     /**
@@ -32,8 +32,17 @@ class TodoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        Todo::create($validated);
+
+        // 3. Redirect back to the main list
+        return redirect('/todos');
     }
+
 
     /**
      * Display the specified resource.
@@ -52,7 +61,11 @@ class TodoController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        // 1. Find the todo by its ID
+        $todo = Todo::findOrFail($id);
+        
+        // 2. Pass the todo to the 'edit' view
+        return view('edit', ['todo' => $todo]);
     }
 
     /**
@@ -60,7 +73,20 @@ class TodoController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        // 1. Find the todo
+        $todo = Todo::findOrFail($id);
+
+        // 2. Validate the data
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        // 3. Update the todo with the validated data
+        $todo->update($validated);
+
+        // 4. Redirect back to the detail page
+        return redirect('/todos/' . $todo->id);
     }
 
     /**
@@ -68,6 +94,13 @@ class TodoController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        // 1. Find the todo
+        $todo = Todo::findOrFail($id);
+
+        // 2. Delete it
+        $todo->delete();
+
+        // 3. Redirect back to the main list
+        return redirect('/todos');
     }
 }
